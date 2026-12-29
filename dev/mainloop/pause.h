@@ -4,6 +4,6 @@
 // Pause?
 if (HW_queryPauseRequested ()) {
 	HW_resetPauseRequest ();
-	paused ^= 1;
-	music_pause (paused);
+	//~ paused ^= 1;
+	//~ music_pause (paused);
 }

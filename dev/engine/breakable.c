@@ -9,14 +9,14 @@
 	#include "../lib/SMSlib.h"
 #else
 	#include "../hw_sg1000.h"
-	#include "../lib/SGlib.h"	
+	#include "../../../SGlib/SGlib.h"
 #endif
-#include "../lib/PSGlib.h"
+#include "../../../PSGlib/PSGlib.h"
 
 #include "../definitions.h"
 #include "../config.h"
 #include "../autodefs.h"
-#include "../murcia.h"
+//~ #include "../murcia.h"
 #include "../my/extra_declarations.h"
 
 #ifdef ENABLE_BREAKABLE
@@ -60,7 +60,7 @@
 				VDPControlPort = HI (gp_addr) | 0x40;
 				VDPDataPort = rda;
 				ENABLE_INTERRUPTS;
-			} else 
+			} else
 		#endif
 		{
 			PSGSFXPlay (SFX_BREAKH, 2);
@@ -81,7 +81,7 @@
 	#else
 			_x = x; _y = y; _t = BREAKABLE_ERASE;
 			map_set ();
-	#endif		
+	#endif
 		}
 	}
 

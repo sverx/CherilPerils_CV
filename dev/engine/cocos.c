@@ -8,11 +8,11 @@
 	#include "../lib/SMSlib.h"
 #else
 	#include "../hw_sg1000.h"
-	#include "../lib/SGlib.h"	
+	#include "../../../SGlib/SGlib.h"
 #endif
 
-#include "../lib/PSGlib.h"
-#include "../murcia.h"
+	#include "../../../PSGlib/PSGlib.h"
+//~ #include "../murcia.h"
 
 #include "../definitions.h"
 #include "../config.h"
@@ -37,11 +37,11 @@
 	#ifdef COCOS_ENABLE_AIMED
 		// Create a coco @ (rdx, rdy), shoot towards player
 
-		void cocos_shoot_aimed (void) {		
+		void cocos_shoot_aimed (void) {
 			rdct = distance ();
 
 		#ifdef COCO_FAIR_D
-			if (rdct > COCO_FAIR_D && coco_slots_i) 
+			if (rdct > COCO_FAIR_D && coco_slots_i)
 		#else
 			if (coco_slots_i)
 		#endif
@@ -58,7 +58,7 @@
 				coco_on [coco_it] = 1;
 
 				PSGSFXPlay (SFX_COCO, 1);
-			}	
+			}
 		}
 	#endif
 
@@ -118,19 +118,18 @@
 			#endif
 
 			// Collide w/player
-			if (pflickering == 0 && 
-				rdx + 7 >= prx && 
-				rdx <= prx + 7 && 
-				rdy + 7 + PLAYER_COLLISION_VSTRETCH_FG >= pry && 
+			if (pflickering == 0 &&
+				rdx + 7 >= prx &&
+				rdx <= prx + 7 &&
+				rdy + 7 + PLAYER_COLLISION_VSTRETCH_FG >= pry &&
 				rdy <= pry + 12
 			) {
 				en_sg_2 = 1;
 				#include "../my/on_player_coco.h"
 				pkill = en_sg_2;
 				cocos_destroy ();
-			}		
+			}
 		}
 	}
 
 #endif
-	

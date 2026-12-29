@@ -1,7 +1,7 @@
 // SG-1000 MK1 v0.4
 // Copyleft Mojon Twins 2013, 2015, 2017, 2018
 
-// To generate a PAL version, 
+// To generate a PAL version,
 // 1.- build_assets.bat pal
 // 2.- make clean
 // 3.- uncoment:
@@ -23,18 +23,20 @@
 #ifdef SMS
 	#include "hw_sms.h"
 	#include "lib/SMSlib.h"
-	/*	
+	/*
 		SG-1000 MK1 v0.1 M4 needs the custom SMSlibMin-MT configured with
 		#define AUTOCYCLE_SPRITES				// Sprites cycle automaticly
 		#define AUTOCYCLE_PRIME			7		// Prime to 64.
-		#define AUTOCYCLE_INIT_PRIME 	3		// Prime to 64.		
+		#define AUTOCYCLE_INIT_PRIME 	3		// Prime to 64.
 		#define AUTOMUSIC						// ISR calls PSGPlay and PSGSFXPlay
 		#define ONLY_ONE_CONTROLLER
 	*/
 #else
 	#include "hw_sg1000.h"
-	#include "lib/SGlib.h"
-	/*	
+	#include "../../SGlib/SGlib.h"
+  #include "add_functions.h"
+  #include <stdbool.h>
+	/*
 		SG-1000 MK1 v0.1 needs the custom SGlib-MT configured with
 		#define AUTOCYCLE_SPRITES				// Sprites cycle automaticly
 		#define AUTOCYCLE_PRIME			3		// Prime to 32.
@@ -47,8 +49,8 @@
 
 #define MAX_BOLTS 16 // max 32, make it as small as possible.
 
-#include "lib/PSGlib.h"
-#include "lib/aPLib.h"
+#include "../../PSGlib/PSGlib.h"
+//~ #include "lib/aPLib.h"
 
 #include "utils/rand.h"
 #include "utils/delay.h"
@@ -65,7 +67,8 @@
 // * const data *
 // **************
 
-#include "murcia.h"					// Music + SFX
+//~ #include "murcia.h"					// Music + SFX
+#include "assets2banks.h"
 #include "engine/precalcs.h"
 #include "assets/behs.h"
 #include "assets/map0.h"
@@ -138,14 +141,23 @@
 #include "mainloop/flickscreen.h"
 #include "mainloop.h"
 
+void music_vblank_handler (void) {
+  SG_mapROMBank(2);
+  PSGFrame();
+  PSGSFXFrame();
+  SG_mapROMBank(1);
+}
+
 // *************
 // Main function
 // *************
 
 void main(void) {
-	HW_displayOff ();
+  SG_mapROMBank(1);
+	//~ HW_displayOff ();
 	HW_setSpriteMode (SG_SPRITEMODE_LARGE);
 	HW_setUpdateList (update_list);
+  SG_setFrameInterruptHandler(music_vblank_handler);
 	first_game = 1;
 
 	#ifdef PAL
@@ -161,11 +173,11 @@ void main(void) {
 
 	// Unpack fixed sprites
 	aPLib_depack_VRAM (SGT_BASE, ss_fixed_patterns_c);
-	
+
 	mode_no_resonators = 0;
-	while (1) {	
+	while (1) {
 		title ();
-		
+
 		level = 0;
 		plife = PLAYER_LIFE;
 
@@ -173,7 +185,7 @@ void main(void) {
 
 		while (1) {
 			pres (scr_level, MUSIC_JINGLE);
-			game_init (); 
+			game_init ();
 			game_loop ();
 
 			if (game_over) {
